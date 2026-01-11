@@ -1,0 +1,110 @@
+<odoo>
+    <template id="total_inherit" inherit_id="website_sale.total">
+        <!-- Incluir estilos CSS directamente -->
+        <xpath expr="//tr[@id='order_total']" position="before">
+            <tr>
+                <td colspan="3">
+                    <style>
+                        .payment-button {
+                            transition: all 0.3s ease;
+                            border-radius: 5px;
+                            font-weight: 500;
+                            padding: 8px 16px;
+                            text-decoration: none;
+                            display: inline-block;
+                        }
+                        .payment-button:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+                        }
+                        .payment-button:active {
+                            transform: translateY(0);
+                        }
+                        .payment-button:disabled {
+                            opacity: 0.6;
+                            cursor: not-allowed;
+                            transform: none;
+                        }
+                        .monetary_field {
+                            font-weight: bold;
+                            color: #2c3e50;
+                        }
+                        #order_new_total .monetary_field {
+                            color: #e74c3c;
+                            font-size: 1.1em;
+                        }
+                        #order_total .monetary_field {
+                            color: #27ae60;
+                        }
+                        #order_due_amount .monetary_field {
+                            color: #f39c12;
+                        }
+                    </style>
+                </td>
+            </tr>
+        </xpath>
+        
+        <xpath expr="//tr[@id='order_total']/td[1]" position="replace">
+            <td colspan="2" class="border-0 ps-0 pt-3"><strong>Paid Amount</strong></td>
+        </xpath>
+
+        <xpath expr="//tr[@id='order_total']/td[2]/strong" position="attributes">
+            <attribute name="t-field">website_sale_order.paid_amount</attribute>
+        </xpath>
+        
+        <xpath expr="//tr[@id='order_total']" position="after">
+            <tr id="order_due_amount">
+                <td colspan="2" class="border-0 ps-0 pt-3"><strong>Due Amount</strong></td>
+                <td class="text-end border-0 px-0 pt-3">
+                    <strong t-field="website_sale_order.due_amount"
+                            class="monetary_field text-end p-0"
+                            t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                </td>
+            </tr>
+            <tr id="order_new_total">
+                <td colspan="2" class="border-0 ps-0 pt-3"><strong>Total Amount</strong></td>
+                <td class="text-end border-0 px-0 pt-3">
+                    <strong t-field="website_sale_order.new_total"
+                            class="monetary_field text-end p-0"
+                            t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"/>
+                </td>
+            </tr>
+            <tr id="order_full_payment" t-if="request.env['ir.config_parameter'].sudo().get_param('ecommerce_advance_payment.is_full_payment') == 'True' and request.env['ir.config_parameter'].sudo().get_param('ecommerce_advance_payment.is_payment') == 'True'">
+                <td colspan="2" class="border-0 ps-0 pt-3"><strong>Payment Option</strong></td>
+                <td class="text-end border-0 px-0 pt-3">
+                    <t t-if="website_sale_order.is_half_payment and website_sale_order.due_amount > 0">
+                        <a href="/shop/full_payment" class="btn btn-primary mt-2 payment-button" id="full_payment_button" onclick="this.style.opacity='0.6'; this.innerHTML='Processing...'; return true;">
+                            Pay Full Amount
+                        </a>
+                    </t>
+                    <t t-if="not website_sale_order.is_half_payment">
+                        <a href="/shop/reset_advance_payment" class="btn btn-secondary mt-2 payment-button" id="reset_payment_button" onclick="this.style.opacity='0.6'; this.innerHTML='Processing...'; return true;">
+                            Reset to Advance Payment
+                        </a>
+                    </t>
+                </td>
+            </tr>
+            
+            <!-- JavaScript inline para manejar los botones -->
+            <tr>
+                <td colspan="3">
+                    <script type="text/javascript">
+                        document.addEventListener('DOMContentLoaded', function() {
+                            // Restaurar botones después de 3 segundos si no se redirige
+                            var buttons = document.querySelectorAll('.payment-button');
+                            buttons.forEach(function(button) {
+                                var originalText = button.innerHTML;
+                                button.addEventListener('click', function() {
+                                    setTimeout(function() {
+                                        button.style.opacity = '1';
+                                        button.innerHTML = originalText;
+                                    }, 3000);
+                                });
+                            });
+                        });
+                    </script>
+                </td>
+            </tr>
+        </xpath>
+    </template>
+</odoo>

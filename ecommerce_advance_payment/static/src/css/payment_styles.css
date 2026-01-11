@@ -1,0 +1,46 @@
+/* Estilos para los botones de opción de pago */
+.payment-button {
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    font-weight: 500;
+    padding: 8px 16px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.payment-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.payment-button:active {
+    transform: translateY(0);
+}
+
+.payment-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Estilos para las cantidades en el carrito */
+.monetary_field {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Resaltar el monto total */
+#order_new_total .monetary_field {
+    color: #e74c3c;
+    font-size: 1.1em;
+}
+
+/* Resaltar el monto pagado */
+#order_total .monetary_field {
+    color: #27ae60;
+}
+
+/* Resaltar el monto pendiente */
+#order_due_amount .monetary_field {
+    color: #f39c12;
+}

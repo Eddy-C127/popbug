@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ecommerce_advance_payment_assets" inherit_id="web.assets_frontend" name="Ecommerce Advance Payment Assets">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/css" href="/ecommerce_advance_payment/static/src/css/payment_styles.css"/>
+            <script type="text/javascript" src="/ecommerce_advance_payment/static/src/js/full_payment_checkbox.js"/>
+        </xpath>
+    </template>
+</odoo>

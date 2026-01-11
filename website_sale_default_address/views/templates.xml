@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Heredamos la plantilla original de la dirección para modificarla.
+        El ID de la plantilla original es "website_sale.address".
+    -->
+    <template id="address_default_values" inherit_id="website_sale.address">
+
+
+        <!-- 3. Campo: Calle y Número -->
+        <xpath expr="//input[@name='street']" position="attributes">
+            <attribute name="t-att-value">partner_sudo.street or 'N/a'</attribute>
+        </xpath>
+
+        <!-- 4. Campo: Ciudad -->
+        <xpath expr="//input[@name='city']" position="attributes">
+            <attribute name="t-att-value">partner_sudo.city or 'Sustituye este dato para participar en promociones'</attribute>
+        </xpath>
+
+        <!-- 5. Campo: Código Postal -->
+        <xpath expr="//input[@name='zip']" position="attributes">
+            <attribute name="t-att-value">partner_sudo.zip or '64000'</attribute>
+        </xpath>
+
+        <!--
+            6. Campo: País
+            Buscamos el país con el código 'MX' (México) y obtenemos su ID para preseleccionarlo.
+        -->
+        <xpath expr="//select[@name='country_id']/t/option" position="attributes">
+            <attribute name="t-att-selected">c.id == (country.id or request.env['res.country'].search([('code', '=', 'MX')], limit=1).id)</attribute>
+        </xpath>
+
+        <!--
+            7. Campo: Estado / Provincia
+            Usamos el ID que mencionaste (503, que corresponde a Coahuila en una base de datos estándar de Odoo México)
+            para preseleccionar el estado.
+        -->
+        <xpath expr="//select[@name='state_id']/t/option" position="attributes">
+            <attribute name="t-att-selected">s.id == (state_id or 503)</attribute>
+        </xpath>
+
+    </template>
+</odoo>
